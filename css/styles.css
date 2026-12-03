@@ -123,8 +123,10 @@ textarea:focus-visible {
 }
 .cartoes {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   /* A COMPLETAR: organização, alinhamento e espaçamento conforme o enunciado. */
+  justify-content: center;
+  gap: 16px;
 }
 .cartao {
   width: 280px;
