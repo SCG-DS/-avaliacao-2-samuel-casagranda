@@ -85,7 +85,39 @@
           </p>
           <!-- A COMPLETAR: construir o formulário com os seis campos e o botão de envio. -->
           <!-- Os estilos .formulario, .campo e .enviar já estão disponíveis no CSS. -->
-
+          <form action="#titulo-solicitacao" method="get" class="formulario">
+            <div class="campo">
+              <label for="name">Nome do responsável</label>
+              <input type="text" name="name" id="name" required>
+            </div>
+            <div class="campo">
+              <label for="email">E-mail de contato</label>
+              <input type="email" name="email" id="email" required>
+            </div>
+            <div class="campo">
+              <label for="instances">Quantidade de instâncias</label>
+              <input type="number" name="instances" id="instances" required step="1" max="10" min="1">
+            </div>
+            <div class="campo">
+              <label for="inital-date">Data de início desejada</label>
+              <input type="date" name="inital-date" id="inital-date" required>
+            </div>
+            <div class="campo">
+              <label for="environment">Ambiente da aplicação</label>
+              <!-- para não enviar: precisar ter um value e estar com os atributos selected e disabled -->
+              <select name="environment" id="environment" required>
+                  <option selected disabled value="">Selecione um ambiente</option>
+                  <option value="developing">Desenvolvimento</option>
+                  <option value="approval">Homologação</option>
+                  <option value="production">Produção</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="description">Descrição da solicitação</label>
+              <textarea name="description" id="description"></textarea>
+            </div>
+            <button type="submit" class="enviar">Enviar solicitação</button>
+          </form>
         </div>
       </section>
     </main>
