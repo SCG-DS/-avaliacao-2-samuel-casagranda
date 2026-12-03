@@ -8,21 +8,32 @@ const imagem = document.querySelector("#imagem-modo");
 function alterarModo(modo) {
   let texto; // Variável para armazenar o texto da mensagem
   let botaoSelecionado; // Variável para armazenar o botão selecionado
+  let enderecoImagem;
+
+  botaoDesenvolvimento.classList.remove("ativo");
+  botaoProducao.classList.remove("ativo");
 
   if (modo === "desenvolvimento") {
-    texto =
-      "Desenvolvimento: experimente e teste alterações antes de publicar.";
+    texto = "Desenvolvimento: experimente e teste alterações antes de publicar.";
     botaoSelecionado = botaoDesenvolvimento;
   } else {
     texto = "Produção: disponibilize a versão aprovada para os usuários.";
     botaoSelecionado = botaoProducao;
   }
 
-  mensagem.textContent += " " + texto;
+  mensagem.textContent = texto;
   botaoSelecionado.classList.add("ativo");
+
+  // O primeiro commit NÃO foi enviado como "Corrige problemas de HTML e CSS",  mas o conteúdo é o desse commit.
+  // haverá 2 commits "Implementa organização com Flexbox", o segundo tem o conteúdo correto,
+  // o primeiro está com o código do "Corrige problemas de HTML e CSS".
+
+  // Acabei enviando o título do commit errado.
 
   // A COMPLETAR: atualizar a imagem e seu texto alternativo conforme o modo.
   // Arquivos disponíveis: img/desenvolvimento.svg e img/producao.svg.
+  enderecoImagem = "img/" + modo + ".svg";
+  imagem.setAttribute("src", enderecoImagem);
 }
 
 botaoDesenvolvimento.addEventListener("click", function () {
